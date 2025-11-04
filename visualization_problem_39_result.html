@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM-POWERED Multi-Agent Optimization Framework</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 15px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .chat-container {
+            padding: 20px;
+        }
+        
+        .message {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+        
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            border: 2px solid #34495e;
+        }
+        
+        .user .avatar {
+            background: #66c2a5;
+            color: #ffffff;
+        }
+        
+        .orchestrator .avatar {
+            background: #fc8d62;
+            color: #ffffff;
+        }
+        
+        .surrogate .avatar {
+            background: #8da0cb;
+            color: #ffffff;
+        }
+        
+        .rtds .avatar {
+            background: #e78ac3;
+            color: #ffffff;
+        }
+        
+        .llm .avatar {
+            background: #a6d854;
+            color: #2c3e50;
+        }
+        
+        .message-content {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #bdc3c7;
+        }
+        
+        .user .message-content {
+            background: #f4f6f7;
+            border-color: #85929e;
+        }
+        
+        .orchestrator .message-content {
+            background: #f7f9fc;
+            border-color: #85929e;
+        }
+        
+        .surrogate .message-content {
+            background: #f8f9fa;
+            border-color: #85929e;
+        }
+        
+        .rtds .message-content {
+            background: #f4f6f7;
+            border-color: #85929e;
+        }
+        
+        .llm .message-content {
+            background: #f7f9fc;
+            border-color: #85929e;
+        }
+        
+        .sender {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .content {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #34495e;
+        }
+        
+        .params {
+            background: #ffffff;
+            border: 1px solid #bdc3c7;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #6038fe;
+        }
+        
+        .performance {
+            background: #ffffff;
+            border: 1px solid #bdc3c7;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        .violations {
+            background: #fadbd8;
+            border: 1px solid #e74c3c;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin: 6px 0;
+            font-size: 14px;
+            color: #c0392b;
+        }
+        
+        .success {
+            background: #d5f4e6;
+            border: 1px solid #27ae60;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin: 6px 0;
+            font-size: 14px;
+            color: #1e8449;
+        }
+        
+        .iteration-divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .iteration-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #bdc3c7;
+            z-index: 1;
+        }
+        
+        .iteration-label {
+            background: #ffffff;
+            padding: 8px 20px;
+            border: 2px solid #34495e;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            position: relative;
+            z-index: 2;
+            display: inline-block;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .final-results {
+            background: #f8f9fa;
+            border: 2px solid #34495e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .results-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .result-item {
+            text-align: center;
+            padding: 8px;
+            background: #ffffff;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+        }
+        
+        .result-label {
+            font-size: 12px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .result-value {
+            font-size: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .caption {
+            text-align: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #bdc3c7;
+            font-size: 12px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .compact-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .performance-compact {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        
+        .performance-item {
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        .llm-prompt {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #856404;
+        }
+        
+        .prompt-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #856404;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chat-container">
+            <!-- User Request -->
+            <div class="message user">
+                <div class="avatar">U</div>
+                <div class="message-content">
+                    <div class="sender">User</div>
+                    <div class="content">
+                        Optimize PI controller parameters for the overshoot of grid-connected converter with constraints: Rise Time ≤ 0.2ms, Steady-State Error ≤ 0.02%, IAE ≤ 57. Parameter bounds: KpP, KpQ ∈ [0.01, 99.99],  KiP, KiQ ∈ [0.01, 999.99].
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Orchestrator Response -->
+            <div class="message orchestrator">
+                <div class="avatar">O</div>
+                <div class="message-content">
+                    <div class="sender">Orchestrator</div>
+                    <div class="content">
+                        Initiating multi-agent collaborative optimization workflow: (1) Deploy surrogate offline model for initial parameters, (2) RTDS simulation validation, (3) LLM expert analysis and tuning recommendations, (4) Iterative optimization until constraints satisfied.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Surrogate Model Initial Parameters -->
+            <div class="message surrogate">
+                <div class="avatar">S</div>
+                <div class="message-content">
+                    <div class="sender">Surrogate Offline Optimizer</div>
+                    <div class="content">
+                        Neural network surrogate model with genetic algorithm generates initial parameters:
+                        <div class="params">
+                            KpP = 25.1242, KpQ = 55.6733, KiP = 925.9773, KiQ = 565.4117
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="iteration-divider">
+                <span class="iteration-label">Iteration 1</span>
+            </div>
+            
+            <!-- Iteration 1 -->
+            <div class="message rtds">
+                <div class="avatar">R</div>
+                <div class="message-content">
+                    <div class="sender">RTDS Agent</div>
+                    <div class="content">
+                        RTDS simulation results:
+                        <div class="performance">
+                            <div class="performance-compact" style="gap: 8px;">
+                                <span class="performance-item">Overshoot: 1.29%</span>
+                                <span class="performance-item">Rise Time: 0.3ms</span>
+                                <span class="performance-item">IAE: 61.08</span>
+                                <span class="performance-item">SSE: 0.016%</span>
+                            </div>
+                        </div>
+                        <div class="violations">
+                            Constraint violations: Rise Time:  > 0.2, IAE: 61.08 > 57
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message llm">
+                <div class="avatar">L</div>
+                <div class="message-content">
+                    <div class="sender">LLM Optimization Expert</div>
+                    <div class="content">
+                        <strong>Analysis:</strong> The current PI controller exhibits acceptable steady-state error and Overshoot but violates Rise Time (0.3 > 0.2) and IAE (61.08 > 57) constraints. The Rise Time is too slow, indicating insufficient proportional gain or excessive integral action damping. The high IAE suggests excessive energy in the error over time, likely due to overly aggressive integral action. 
+                        <br><strong>Strategy:</strong> To improve performance, we reduce KiP and KiQ slightly to decrease integral windup and Overshoot tendency, while moderately increasing KpP and KpQ to speed up response without triggering instability. This balances faster Rise Time with reduced IAE, staying within bounds. 
+                        <div class="params">
+                            KpP = 32.4500, KpQ = 62.1000, KiP = 850.3000, KiQ = 510.2000
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="iteration-divider">
+                <span class="iteration-label">Iteration 2</span>
+            </div>
+            
+            <!-- Iteration 2 -->
+            <div class="message rtds">
+                <div class="avatar">R</div>
+                <div class="message-content">
+                    <div class="sender">RTDS Agent</div>
+                    <div class="content">
+                        RTDS simulation results:
+                        <div class="performance">
+                            <div class="performance-compact" style="gap: 8px;">
+                                <span class="performance-item">Overshoot: 2.40%</span>
+                                <span class="performance-item">Rise Time: 0.2ms</span>
+                                <span class="performance-item">IAE: 61.53</span>
+                                <span class="performance-item">SSE: 0.059%</span>
+                            </div>
+                        </div>
+                        <div class="violations">
+                            Constraint violations: Steady State Error: 0.059 > 0.02, IAE: 61.53 > 57
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message llm">
+                <div class="avatar">L</div>
+                <div class="message-content">
+                    <div class="sender">LLM Optimization Expert</div>
+                    <div class="content">
+                        <strong>Analysis:</strong> The current parameters meet Rise Time (0.2) but violate steady-state error (0.059 > 0.02) and IAE (61.53 > 57). The high steady-state error indicates insufficient integral action, particularly for active power control (KiP), while the elevated IAE suggests persistent error over time. Although Overshoot is low (2.4%), the system lacks sufficient correction in the long term. <br><strong>Strategy:</strong> To improve steady-state accuracy, we increase KiP and KiQ slightly to enhance integral contribution without destabilizing. Simultaneously, we reduce KpP and KpQ slightly to prevent Overshoot amplification and maintain stability. This balances faster error convergence with acceptable transient response. 
+                        <div class="params">
+                            KpP = 30.8000, KpQ = 60.5000, KiP = 910.5000, KiQ = 540.3000
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="iteration-divider">
+                <span class="iteration-label">Iteration 3</span>
+            </div>
+            
+            <!-- Iteration 3 -->
+            <div class="message rtds">
+                <div class="avatar">R</div>
+                <div class="message-content">
+                    <div class="sender">RTDS Agent</div>
+                    <div class="content">
+                        RTDS simulation results:
+                        <div class="performance">
+                            <div class="performance-compact" style="gap: 8px;">
+                                <span class="performance-item">Overshoot: 1.22%</span>
+                                <span class="performance-item">Rise Time: 0.2ms</span>
+                                <span class="performance-item">IAE: 56.87</span>
+                                <span class="performance-item">SSE: 0.014%</span>
+                            </div>
+                        </div>
+                        <div class="success">
+                            All constraint conditions satisfied. Optimization successfully completed.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Final Results Summary -->
+            <div class="final-results">
+                <div class="results-title">Optimization Results Summary</div>
+                <div class="params" style="text-align: center; margin-bottom: 15px;">
+                    Final Parameters: KpP = 30.8, KpQ = 60.5, KiP = 910.5, KiQ = 540.3
+                </div>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-label">Overshoot Improvement</div>
+                        <div class="result-value">1.29% → 1.22% (5%)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Rise Time Improvement</div>
+                        <div class="result-value">0.3ms → 0.2ms (33%)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">IAE Improvement</div>
+                        <div class="result-value">61.08 → 56.87 (7%)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Total Optimization Time</div>
+                        <div class="result-value">37.62 seconds, 3 iterations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+</body>
+</html>
