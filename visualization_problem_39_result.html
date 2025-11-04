@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>LLM-POWERED Multi-Agent Optimization Framework</title>
     <style>
         * {
@@ -15,13 +15,14 @@
             font-family: 'Times New Roman', serif;
             background: #ffffff;
             min-height: 100vh;
-            padding: 15px;
+            padding: 10px;
             color: #2c3e50;
-            font-size: 14px;
+            font-size: 16px; /* 增大基础字体大小 */
+            line-height: 1.5;
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 100%;
             margin: 0 auto;
             background: white;
             border: 2px solid #34495e;
@@ -30,24 +31,24 @@
         }
         
         .chat-container {
-            padding: 20px;
+            padding: 15px;
         }
         
         .message {
             display: flex;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             align-items: flex-start;
         }
         
         .avatar {
-            width: 35px;
-            height: 35px;
+            width: 40px; /* 稍微增大头像 */
+            height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-            margin-right: 15px;
+            font-size: 18px;
+            margin-right: 12px;
             flex-shrink: 0;
             border: 2px solid #34495e;
         }
@@ -80,9 +81,10 @@
         .message-content {
             flex: 1;
             background: #f8f9fa;
-            padding: 10px 15px;
+            padding: 12px 15px;
             border-radius: 8px;
             border: 1px solid #bdc3c7;
+            min-width: 0; /* 防止flex元素溢出 */
         }
         
         .user .message-content {
@@ -112,7 +114,7 @@
         
         .sender {
             font-weight: bold;
-            font-size: 15px;
+            font-size: 16px; /* 增大字体 */
             margin-bottom: 8px;
             color: #2c3e50;
             text-transform: uppercase;
@@ -120,49 +122,52 @@
         }
         
         .content {
-            font-size: 14px;
-            line-height: 1.4;
+            font-size: 16px; /* 增大字体 */
+            line-height: 1.5; /* 增加行高 */
             color: #34495e;
+            word-wrap: break-word; /* 确保长单词换行 */
         }
         
         .params {
             background: #ffffff;
             border: 1px solid #bdc3c7;
-            padding: 8px 12px;
+            padding: 10px 12px;
             border-radius: 4px;
-            margin: 8px 0;
+            margin: 10px 0;
             font-family: 'Courier New', monospace;
-            font-size: 14px;
+            font-size: 15px; /* 增大字体 */
             color: #6038fe;
+            overflow-x: auto; /* 允许水平滚动 */
+            white-space: nowrap; /* 防止参数换行 */
         }
         
         .performance {
             background: #ffffff;
             border: 1px solid #bdc3c7;
-            padding: 6px 10px;
+            padding: 10px 12px;
             border-radius: 4px;
-            margin: 8px 0;
-            font-size: 14px;
+            margin: 10px 0;
+            font-size: 15px; /* 增大字体 */
             color: #2c3e50;
         }
         
         .violations {
             background: #fadbd8;
             border: 1px solid #e74c3c;
-            padding: 6px 10px;
+            padding: 10px 12px;
             border-radius: 4px;
-            margin: 6px 0;
-            font-size: 14px;
+            margin: 8px 0;
+            font-size: 15px; /* 增大字体 */
             color: #c0392b;
         }
         
         .success {
             background: #d5f4e6;
             border: 1px solid #27ae60;
-            padding: 6px 10px;
+            padding: 10px 12px;
             border-radius: 4px;
-            margin: 6px 0;
-            font-size: 14px;
+            margin: 8px 0;
+            font-size: 15px; /* 增大字体 */
             color: #1e8449;
         }
         
@@ -185,7 +190,7 @@
         
         .iteration-label {
             background: #ffffff;
-            padding: 8px 20px;
+            padding: 10px 20px;
             border: 2px solid #34495e;
             border-radius: 20px;
             font-weight: bold;
@@ -193,7 +198,7 @@
             position: relative;
             z-index: 2;
             display: inline-block;
-            font-size: 14px;
+            font-size: 16px; /* 增大字体 */
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -207,7 +212,7 @@
         }
         
         .results-title {
-            font-size: 14px;
+            font-size: 16px; /* 增大字体 */
             font-weight: bold;
             margin-bottom: 15px;
             color: #2c3e50;
@@ -218,21 +223,21 @@
         
         .results-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(2, 1fr); /* 移动端改为2列 */
+            gap: 12px;
             margin-bottom: 10px;
         }
         
         .result-item {
             text-align: center;
-            padding: 8px;
+            padding: 10px;
             background: #ffffff;
             border: 1px solid #bdc3c7;
             border-radius: 4px;
         }
         
         .result-label {
-            font-size: 12px;
+            font-size: 14px; /* 增大字体 */
             color: #2c3e50;
             margin-bottom: 5px;
             text-transform: uppercase;
@@ -240,7 +245,7 @@
         }
         
         .result-value {
-            font-size: 15px;
+            font-size: 16px; /* 增大字体 */
             font-weight: bold;
             color: #2c3e50;
         }
@@ -250,26 +255,19 @@
             padding: 15px 20px;
             background: #f8f9fa;
             border-top: 1px solid #bdc3c7;
-            font-size: 12px;
+            font-size: 14px; /* 增大字体 */
             color: #2c3e50;
             font-weight: bold;
         }
         
-        .compact-text {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
         .performance-compact {
             display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 4px;
+            flex-direction: column; /* 移动端改为垂直布局 */
+            gap: 8px;
         }
         
         .performance-item {
-            font-size: 14px;
+            font-size: 15px; /* 增大字体 */
             white-space: nowrap;
         }
         
@@ -279,7 +277,7 @@
             padding: 15px;
             border-radius: 8px;
             margin: 20px 0;
-            font-size: 13px;
+            font-size: 15px; /* 增大字体 */
             color: #856404;
         }
         
@@ -289,6 +287,113 @@
             color: #856404;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+        
+        /* 桌面端特定样式 */
+        @media (min-width: 768px) {
+            body {
+                padding: 15px;
+                font-size: 14px;
+            }
+            
+            .chat-container {
+                padding: 20px;
+            }
+            
+            .avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+                margin-right: 15px;
+            }
+            
+            .message-content {
+                padding: 10px 15px;
+            }
+            
+            .sender {
+                font-size: 15px;
+            }
+            
+            .content {
+                font-size: 14px;
+            }
+            
+            .params {
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+            
+            .performance, .violations, .success {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+            
+            .iteration-label {
+                font-size: 14px;
+            }
+            
+            .results-title {
+                font-size: 14px;
+            }
+            
+            .results-grid {
+                grid-template-columns: repeat(4, 1fr); /* 桌面端恢复4列 */
+            }
+            
+            .result-label {
+                font-size: 12px;
+            }
+            
+            .result-value {
+                font-size: 15px;
+            }
+            
+            .performance-compact {
+                flex-direction: row; /* 桌面端恢复水平布局 */
+                justify-content: space-between;
+            }
+            
+            .performance-item {
+                font-size: 14px;
+            }
+        }
+        
+        /* 小屏幕手机优化 */
+        @media (max-width: 360px) {
+            .avatar {
+                width: 35px;
+                height: 35px;
+                margin-right: 8px;
+            }
+            
+            .message-content {
+                padding: 10px 12px;
+            }
+            
+            .params {
+                font-size: 14px;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr; /* 极小屏幕改为单列 */
+            }
+        }
+        
+        /* 防止文本选择（提高触摸体验） */
+        .message, .iteration-divider, .final-results {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* 允许内容区域选择 */
+        .content, .params, .performance, .violations, .success {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
         }
     </style>
 </head>
@@ -344,7 +449,7 @@
                     <div class="content">
                         RTDS simulation results:
                         <div class="performance">
-                            <div class="performance-compact" style="gap: 8px;">
+                            <div class="performance-compact">
                                 <span class="performance-item">Overshoot: 1.29%</span>
                                 <span class="performance-item">Rise Time: 0.3ms</span>
                                 <span class="performance-item">IAE: 61.08</span>
@@ -384,7 +489,7 @@
                     <div class="content">
                         RTDS simulation results:
                         <div class="performance">
-                            <div class="performance-compact" style="gap: 8px;">
+                            <div class="performance-compact">
                                 <span class="performance-item">Overshoot: 2.40%</span>
                                 <span class="performance-item">Rise Time: 0.2ms</span>
                                 <span class="performance-item">IAE: 61.53</span>
@@ -423,7 +528,7 @@
                     <div class="content">
                         RTDS simulation results:
                         <div class="performance">
-                            <div class="performance-compact" style="gap: 8px;">
+                            <div class="performance-compact">
                                 <span class="performance-item">Overshoot: 1.22%</span>
                                 <span class="performance-item">Rise Time: 0.2ms</span>
                                 <span class="performance-item">IAE: 56.87</span>
@@ -464,8 +569,6 @@
                 </div>
             </div>
         </div>
-        
-
     </div>
 </body>
 </html>
